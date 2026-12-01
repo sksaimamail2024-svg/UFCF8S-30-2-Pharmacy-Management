@@ -88,4 +88,4 @@ python -m pytest --cov=ccp --cov-report=term-missing
 - Order progress, cancellation and receipt actions integrated with inventory and
   overview refresh
 - Other group modules: visibly disabled and not presented as completed
-- Git/GitHub: intentionally not initialized or used
+
