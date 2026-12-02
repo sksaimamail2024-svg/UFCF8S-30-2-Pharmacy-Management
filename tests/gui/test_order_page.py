@@ -80,6 +80,9 @@ def test_order_entry_dialog_validates_empty_and_duplicate_lines(qtbot, order_gui
     assert "at least one line" in dialog.error_label.text()
     dialog.add_line()
     dialog.add_line()
+    dialog.line_table.cellWidget(0, 1).setValue(2)
+    dialog.line_table.cellWidget(0, 2).setValue(1.50)
+    assert dialog.total_label.text() == "Total: £3.00"
     dialog.accept()
     assert "repeat" in dialog.error_label.text()
     second = dialog.line_table.cellWidget(1, 0)

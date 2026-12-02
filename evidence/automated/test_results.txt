@@ -1,0 +1,197 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- D:\saima group project\Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+PySide6 6.12.0 -- Qt runtime 6.12.0 -- Qt compiled 6.12.0
+rootdir: D:\saima group project\Project
+configfile: pytest.ini
+testpaths: tests
+plugins: cov-7.1.0, qt-4.5.0
+collecting ... collected 147 items
+
+tests/gui/test_inventory_page.py::test_inventory_page_search_and_filters PASSED [  0%]
+tests/gui/test_inventory_page.py::test_inventory_selection_loads_batches_and_write_permissions PASSED [  1%]
+tests/gui/test_inventory_page.py::test_inventory_dialogs_keep_invalid_values_for_correction PASSED [  2%]
+tests/gui/test_inventory_page.py::test_page_adds_edits_and_archives_empty_medicine PASSED [  2%]
+tests/gui/test_inventory_page.py::test_page_adds_and_adjusts_batch PASSED [  3%]
+tests/gui/test_inventory_page.py::test_archive_failure_emits_error_without_removing_record PASSED [  4%]
+tests/gui/test_inventory_page.py::test_refresh_failure_restores_signals_and_clears_stale_table PASSED [  4%]
+tests/gui/test_inventory_page.py::test_batch_load_failure_clears_previous_batch_selection PASSED [  5%]
+tests/gui/test_main_window.py::test_overview_renders_metrics_and_priority_alerts PASSED [  6%]
+tests/gui/test_main_window.py::test_overview_refresh_updates_visible_data PASSED [  6%]
+tests/gui/test_main_window.py::test_overview_emits_controlled_service_error PASSED [  7%]
+tests/gui/test_main_window.py::test_main_window_navigation_marks_unfinished_and_future_modules PASSED [  8%]
+tests/gui/test_main_window.py::test_main_window_has_readable_minimum_size_and_role PASSED [  8%]
+tests/gui/test_main_window.py::test_initial_overview_failure_reaches_window_error_handler PASSED [  9%]
+tests/gui/test_main_window.py::test_navigation_respects_role_permissions[STOCK_MANAGER-True] PASSED [ 10%]
+tests/gui/test_main_window.py::test_navigation_respects_role_permissions[FINANCE_MANAGER-True] PASSED [ 10%]
+tests/gui/test_main_window.py::test_navigation_respects_role_permissions[SYSTEM_MANAGER-True] PASSED [ 11%]
+tests/gui/test_main_window.py::test_navigation_respects_role_permissions[MEDICINE_COUNTER_ASSISTANT-False] PASSED [ 12%]
+tests/gui/test_main_window.py::test_navigation_respects_role_permissions[LEAD_PHARMACIST-False] PASSED [ 12%]
+tests/gui/test_main_window.py::test_module_registry_validates_and_lazily_creates_pages PASSED [ 13%]
+tests/gui/test_main_window.py::test_real_demo_composition_populates_overview PASSED [ 14%]
+tests/gui/test_order_page.py::test_order_page_search_filter_details_and_permissions PASSED [ 14%]
+tests/gui/test_order_page.py::test_order_entry_dialog_validates_empty_and_duplicate_lines PASSED [ 15%]
+tests/gui/test_order_page.py::test_receipt_dialog_requires_every_lot PASSED [ 16%]
+tests/gui/test_order_page.py::test_page_records_advances_and_cancels_order PASSED [ 17%]
+tests/gui/test_order_page.py::test_page_receives_dispatched_order_and_creates_stock PASSED [ 17%]
+tests/gui/test_order_page.py::test_refresh_and_detail_failures_clear_stale_state PASSED [ 18%]
+tests/gui/test_order_page.py::test_cancelled_order_keeps_archived_medicine_identity PASSED [ 19%]
+tests/integration/test_app_cli.py::test_cli_initializes_normal_database PASSED [ 19%]
+tests/integration/test_app_cli.py::test_cli_reports_invalid_demo_destination_without_touching_it PASSED [ 20%]
+tests/integration/test_app_cli.py::test_cli_can_initialize_demo_without_opening_window PASSED [ 21%]
+tests/integration/test_app_cli.py::test_cli_launches_demo_desktop_with_stock_manager_context PASSED [ 21%]
+tests/integration/test_app_cli.py::test_cli_controls_demo_session_lookup_failure PASSED [ 22%]
+tests/integration/test_app_cli.py::test_cli_controls_desktop_runner_failure PASSED [ 23%]
+tests/integration/test_bootstrap_demo.py::test_demo_fixtures_load_once_with_expected_scenarios PASSED [ 23%]
+tests/integration/test_bootstrap_demo.py::test_demo_loader_requires_explicit_safe_destination[config0] PASSED [ 24%]
+tests/integration/test_bootstrap_demo.py::test_demo_loader_requires_explicit_safe_destination[config1] PASSED [ 25%]
+tests/integration/test_bootstrap_demo.py::test_demo_loader_refuses_nonempty_business_database PASSED [ 25%]
+tests/integration/test_bootstrap_demo.py::test_invalid_demo_bootstrap_does_not_create_or_change_target PASSED [ 26%]
+tests/integration/test_bootstrap_demo.py::test_development_sessions_are_demo_only_and_role_specific PASSED [ 27%]
+tests/integration/test_bootstrap_demo.py::test_normal_bootstrap_initializes_schema_without_demo_data PASSED [ 27%]
+tests/integration/test_bootstrap_demo.py::test_demo_bootstrap_wires_services_and_is_repeatable PASSED [ 28%]
+tests/integration/test_database.py::test_migration_creates_expected_schema PASSED [ 29%]
+tests/integration/test_database.py::test_migration_is_idempotent PASSED  [ 29%]
+tests/integration/test_database.py::test_schema_version_query_does_not_commit_caller_transaction PASSED [ 30%]
+tests/integration/test_database.py::test_migrations_reject_caller_owned_transaction PASSED [ 31%]
+tests/integration/test_database.py::test_failed_migration_rolls_back_its_schema_changes PASSED [ 31%]
+tests/integration/test_database.py::test_foreign_keys_are_enabled PASSED [ 32%]
+tests/integration/test_database.py::test_case_insensitive_medicine_duplicate_is_rejected PASSED [ 33%]
+tests/integration/test_database.py::test_invalid_batch_date_is_rejected[not-a-date] PASSED [ 34%]
+tests/integration/test_database.py::test_invalid_batch_date_is_rejected[2027-02-30] PASSED [ 34%]
+tests/integration/test_database.py::test_invalid_batch_date_is_rejected[2027-1-1] PASSED [ 35%]
+tests/integration/test_database.py::test_invalid_json_audit_detail_is_rejected PASSED [ 36%]
+tests/integration/test_database.py::test_audit_timestamp_requires_canonical_utc[invalid] PASSED [ 36%]
+tests/integration/test_database.py::test_audit_timestamp_requires_canonical_utc[2026-12-01T10:00:00+01:00] PASSED [ 37%]
+tests/integration/test_database.py::test_audit_timestamp_requires_canonical_utc[2026-12-01 10:00:00] PASSED [ 38%]
+tests/integration/test_database.py::test_database_persists_between_connections PASSED [ 38%]
+tests/integration/test_end_to_end_workflow.py::test_exact_inventory_and_supplier_order_acceptance_workflow PASSED [ 39%]
+tests/integration/test_inventory_service.py::test_add_medicine_persists_matching_audit_event PASSED [ 40%]
+tests/integration/test_inventory_service.py::test_unauthorized_write_changes_nothing PASSED [ 40%]
+tests/integration/test_inventory_service.py::test_inventory_service_rejects_malformed_direct_inputs PASSED [ 41%]
+tests/integration/test_inventory_service.py::test_add_medicine_rejects_non_draft_state[invalid_medicine0] PASSED [ 42%]
+tests/integration/test_inventory_service.py::test_add_medicine_rejects_non_draft_state[invalid_medicine1] PASSED [ 42%]
+tests/integration/test_inventory_service.py::test_duplicate_medicine_rolls_back_without_extra_audit PASSED [ 43%]
+tests/integration/test_inventory_service.py::test_update_and_read_medicine PASSED [ 44%]
+tests/integration/test_inventory_service.py::test_update_rejects_mismatched_entity_id PASSED [ 44%]
+tests/integration/test_inventory_service.py::test_update_rejects_inactive_entity PASSED [ 45%]
+tests/integration/test_inventory_service.py::test_add_batch_creates_movement_and_audit PASSED [ 46%]
+tests/integration/test_inventory_service.py::test_list_batches_is_ordered_by_expiry PASSED [ 46%]
+tests/integration/test_inventory_service.py::test_add_batch_rejects_persisted_entity PASSED [ 47%]
+tests/integration/test_inventory_service.py::test_failed_negative_adjustment_rolls_back_everything PASSED [ 48%]
+tests/integration/test_inventory_service.py::test_valid_adjustment_updates_batch_movement_and_audit PASSED [ 48%]
+tests/integration/test_inventory_service.py::test_adjustment_rejects_archived_medicine_without_side_effects PASSED [ 49%]
+tests/integration/test_inventory_service.py::test_stock_status_and_expiry_boundaries PASSED [ 50%]
+tests/integration/test_inventory_service.py::test_stock_search_status_and_expiry_filters PASSED [ 51%]
+tests/integration/test_inventory_service.py::test_archive_rejects_physical_stock PASSED [ 51%]
+tests/integration/test_inventory_service.py::test_archive_rejects_open_order_reference PASSED [ 52%]
+tests/integration/test_inventory_service.py::test_archive_empty_medicine_succeeds PASSED [ 53%]
+tests/integration/test_inventory_service.py::test_audit_failure_rolls_back_business_write PASSED [ 53%]
+tests/integration/test_order_service.py::test_create_order_persists_lines_audit_and_no_stock PASSED [ 54%]
+tests/integration/test_order_service.py::test_unauthorized_order_write_changes_nothing PASSED [ 55%]
+tests/integration/test_order_service.py::test_create_rejects_malformed_direct_input PASSED [ 55%]
+tests/integration/test_order_service.py::test_list_rejects_malformed_query PASSED [ 56%]
+tests/integration/test_order_service.py::test_create_order_requires_active_references[supplier] PASSED [ 57%]
+tests/integration/test_order_service.py::test_create_order_requires_active_references[medicine] PASSED [ 57%]
+tests/integration/test_order_service.py::test_create_order_rejects_persisted_or_wrong_creator PASSED [ 58%]
+tests/integration/test_order_service.py::test_list_orders_supports_supplier_and_status_filters PASSED [ 59%]
+tests/integration/test_order_service.py::test_list_active_suppliers_excludes_inactive_records PASSED [ 59%]
+tests/integration/test_order_service.py::test_status_transitions_do_not_change_stock PASSED [ 60%]
+tests/integration/test_order_service.py::test_generic_transition_cannot_mark_received PASSED [ 61%]
+tests/integration/test_order_service.py::test_illegal_status_transition_rolls_back PASSED [ 61%]
+tests/integration/test_order_service.py::test_cancel_order_is_terminal_and_does_not_change_stock PASSED [ 62%]
+tests/integration/test_order_service.py::test_receive_dispatched_order_adds_stock_movements_and_audit PASSED [ 63%]
+tests/integration/test_order_service.py::test_receive_requires_dispatched_order PASSED [ 63%]
+tests/integration/test_order_service.py::test_receive_rejects_malformed_direct_input PASSED [ 64%]
+tests/integration/test_order_service.py::test_receive_rejects_partial_or_wrong_quantity PASSED [ 65%]
+tests/integration/test_order_service.py::test_receive_rejects_expired_stock PASSED [ 65%]
+tests/integration/test_order_service.py::test_receipt_conflict_rolls_back_all_lines PASSED [ 66%]
+tests/integration/test_order_service.py::test_receipt_audit_failure_rolls_back_stock_and_status PASSED [ 67%]
+tests/integration/test_unit_of_work.py::test_uncommitted_unit_of_work_rolls_back PASSED [ 68%]
+tests/integration/test_unit_of_work.py::test_committed_unit_of_work_persists PASSED [ 68%]
+tests/integration/test_unit_of_work.py::test_exception_rolls_back_unit_of_work PASSED [ 69%]
+tests/unit/test_audit.py::test_utc_text_rejects_non_datetime PASSED      [ 70%]
+tests/unit/test_audit.py::test_audit_detail_rejects_non_finite_numbers[nan] PASSED [ 70%]
+tests/unit/test_audit.py::test_audit_detail_rejects_non_finite_numbers[inf] PASSED [ 71%]
+tests/unit/test_audit.py::test_audit_detail_rejects_non_finite_numbers[-inf] PASSED [ 72%]
+tests/unit/test_authorization.py::test_role_permission_matrix[STOCK_MANAGER-inventory.write-True] PASSED [ 72%]
+tests/unit/test_authorization.py::test_role_permission_matrix[STOCK_MANAGER-order.write-True] PASSED [ 73%]
+tests/unit/test_authorization.py::test_role_permission_matrix[SYSTEM_MANAGER-order.write-True] PASSED [ 74%]
+tests/unit/test_authorization.py::test_role_permission_matrix[FINANCE_MANAGER-order.read-True] PASSED [ 74%]
+tests/unit/test_authorization.py::test_role_permission_matrix[FINANCE_MANAGER-order.write-False] PASSED [ 75%]
+tests/unit/test_authorization.py::test_role_permission_matrix[MEDICINE_COUNTER_ASSISTANT-inventory.read-True] PASSED [ 76%]
+tests/unit/test_authorization.py::test_role_permission_matrix[MEDICINE_COUNTER_ASSISTANT-inventory.write-False] PASSED [ 76%]
+tests/unit/test_authorization.py::test_role_permission_matrix[LEAD_PHARMACIST-order.read-False] PASSED [ 77%]
+tests/unit/test_authorization.py::test_authorization_rejects_missing_permission PASSED [ 78%]
+tests/unit/test_authorization.py::test_user_context_rejects_invalid_identifier PASSED [ 78%]
+tests/unit/test_bootstrap.py::test_bootstrap_closes_connection_when_migration_fails PASSED [ 79%]
+tests/unit/test_bootstrap.py::test_demo_loader_closes_connection_when_migration_fails PASSED [ 80%]
+tests/unit/test_config.py::test_default_database_path_is_inside_project PASSED [ 80%]
+tests/unit/test_config.py::test_database_path_can_be_overridden PASSED   [ 81%]
+tests/unit/test_config.py::test_negative_expiry_warning_is_rejected PASSED [ 82%]
+tests/unit/test_config.py::test_demo_mode_uses_separate_default_database PASSED [ 82%]
+tests/unit/test_config.py::test_invalid_demo_flag_is_rejected PASSED     [ 83%]
+tests/unit/test_config.py::test_direct_configuration_rejects_invalid_types[arguments0-TypeError] PASSED [ 84%]
+tests/unit/test_config.py::test_direct_configuration_rejects_invalid_types[arguments1-TypeError] PASSED [ 85%]
+tests/unit/test_config.py::test_direct_configuration_rejects_invalid_types[arguments2-TypeError] PASSED [ 85%]
+tests/unit/test_config.py::test_direct_configuration_rejects_invalid_types[arguments3-TypeError] PASSED [ 86%]
+tests/unit/test_domain_models.py::test_medicine_normalizes_text PASSED   [ 87%]
+tests/unit/test_domain_models.py::test_medicine_rejects_non_text_and_non_boolean_values PASSED [ 87%]
+tests/unit/test_domain_models.py::test_medicine_cannot_be_mutated_into_invalid_state PASSED [ 88%]
+tests/unit/test_domain_models.py::test_medicine_rejects_invalid_reorder_level[-1] PASSED [ 89%]
+tests/unit/test_domain_models.py::test_medicine_rejects_invalid_reorder_level[True] PASSED [ 89%]
+tests/unit/test_domain_models.py::test_medicine_rejects_invalid_reorder_level[1.5] PASSED [ 90%]
+tests/unit/test_domain_models.py::test_batch_expiry_is_valid_through_expiry_day PASSED [ 91%]
+tests/unit/test_domain_models.py::test_batch_adjustment_cannot_make_quantity_negative PASSED [ 91%]
+tests/unit/test_domain_models.py::test_batch_quantity_can_change_only_through_validated_adjustment PASSED [ 92%]
+tests/unit/test_domain_models.py::test_order_calculates_integer_pence_total PASSED [ 93%]
+tests/unit/test_domain_models.py::test_order_rejects_duplicate_medicine_lines PASSED [ 93%]
+tests/unit/test_domain_models.py::test_order_copies_lines_to_an_immutable_tuple PASSED [ 94%]
+tests/unit/test_domain_models.py::test_valid_order_status_path PASSED    [ 95%]
+tests/unit/test_domain_models.py::test_dispatch_cannot_skip_processing PASSED [ 95%]
+tests/unit/test_domain_models.py::test_terminal_order_cannot_change PASSED [ 96%]
+tests/unit/test_domain_models.py::test_order_timestamp_must_be_utc PASSED [ 97%]
+tests/unit/test_domain_models.py::test_order_timestamp_must_be_a_datetime[created_at] PASSED [ 97%]
+tests/unit/test_domain_models.py::test_order_timestamp_must_be_a_datetime[updated_at] PASSED [ 98%]
+tests/unit/test_domain_models.py::test_supplier_rejects_invalid_contact_and_active_flag PASSED [ 99%]
+tests/unit/test_domain_models.py::test_stock_row_rejects_invalid_types PASSED [100%]
+
+- generated xml file: D:\saima group project\Project\evidence\automated\pytest-results.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Name                            Stmts   Miss  Cover   Missing
+-------------------------------------------------------------
+ccp\__init__.py                     1      0   100%
+ccp\bootstrap.py                   34      0   100%
+ccp\config.py                      32      0   100%
+ccp\db\__init__.py                  4      0   100%
+ccp\db\connection.py               14      2    86%   19-20
+ccp\db\migrations.py               55      4    93%   21, 24, 41, 66
+ccp\db\time.py                     13      1    92%   22
+ccp\db\unit_of_work.py             44     12    73%   24, 29, 33-36, 41, 46-49, 58
+ccp\demo.py                        81      3    96%   76, 249, 259
+ccp\domain\__init__.py              4      0   100%
+ccp\domain\enums.py                22      0   100%
+ccp\domain\errors.py                6      0   100%
+ccp\domain\models.py              225     26    88%   23, 77, 79, 81, 90, 92, 134, 136, 140, 142, 177, 179, 195, 213, 235, 237, 239, 251, 253, 256, 259, 280, 288, 290, 296, 300
+ccp\repositories\__init__.py        3      0   100%
+ccp\repositories\inventory.py      98     11    89%   29, 31, 33, 116-117, 121, 133, 178, 211, 243, 249
+ccp\repositories\orders.py         73      7    90%   29, 31, 93, 135-136, 149, 191
+ccp\security\__init__.py            2      0   100%
+ccp\security\auth.py               25      1    96%   42
+ccp\services\__init__.py            4      0   100%
+ccp\services\audit.py              27      3    89%   44, 46, 48
+ccp\services\inventory.py         134      6    96%   34, 80, 132, 142, 229, 234
+ccp\services\orders.py            127      4    97%   226, 228, 230, 235
+ccp\ui\__init__.py                  7      0   100%
+ccp\ui\application.py              12      5    58%   17-25
+ccp\ui\inventory.py               395     31    92%   147-150, 155, 159-160, 196-198, 206-207, 403-404, 471, 475-476, 480, 487, 492-493, 497, 500, 506-507, 511, 514, 521-522, 526, 535
+ccp\ui\main_window.py             133      8    94%   219-221, 224-228
+ccp\ui\orders.py                  400     20    95%   121, 128, 352, 369-370, 401, 405-406, 410, 413, 417-418, 422, 425, 429-430, 434, 437, 441-442
+ccp\ui\overview.py                116      0   100%
+ccp\ui\registry.py                 39      6    85%   37, 39, 57-58, 60, 63
+-------------------------------------------------------------
+TOTAL                            2130    150    93%
+Coverage HTML written to dir evidence/coverage/html
+============================= 147 passed in 8.57s =============================

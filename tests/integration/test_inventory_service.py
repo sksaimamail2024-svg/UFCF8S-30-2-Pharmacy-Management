@@ -316,6 +316,35 @@ def test_valid_adjustment_updates_batch_movement_and_audit(
     )[0][0] == 1
 
 
+def test_adjustment_rejects_archived_medicine_without_side_effects(
+    inventory_environment,
+) -> None:
+    path, service, stock_manager, _ = inventory_environment
+    medicine_id = service.add_medicine(stock_manager, _medicine())
+    batch_id = service.add_batch(
+        stock_manager,
+        StockBatch(medicine_id, "EMPTY-LOT", TODAY + timedelta(days=90), 0),
+    )
+    service.archive_medicine(stock_manager, medicine_id)
+    movement_count = _read(path, "SELECT COUNT(*) FROM stock_movements")[0][0]
+    audit_count = _read(path, "SELECT COUNT(*) FROM audit_log")[0][0]
+
+    with pytest.raises(ValidationError, match="archived medicine"):
+        service.adjust_stock(
+            stock_manager, batch_id, 5, "Invalid archived stock addition"
+        )
+
+    assert _read(
+        path, "SELECT quantity FROM stock_batches WHERE id = ?", (batch_id,)
+    )[0][0] == 0
+    assert _read(path, "SELECT COUNT(*) FROM stock_movements")[0][0] == movement_count
+    assert _read(path, "SELECT COUNT(*) FROM audit_log")[0][0] == audit_count
+    assert _read(
+        path,
+        "SELECT COUNT(*) FROM audit_log WHERE action = 'STOCK_ADJUSTED'",
+    )[0][0] == 0
+
+
 def test_stock_status_and_expiry_boundaries(inventory_environment) -> None:
     _, service, stock_manager, counter = inventory_environment
     out_id = service.add_medicine(stock_manager, _medicine("Out", 10))
