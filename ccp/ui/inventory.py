@@ -44,6 +44,7 @@ class MedicineDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Edit medicine" if medicine else "Add medicine")
         self.setModal(True)
+        self.setMinimumWidth(440)
         layout = QVBoxLayout(self)
         form = QFormLayout()
         self.name_edit = QLineEdit(medicine.name if medicine else "")
@@ -103,6 +104,7 @@ class BatchDialog(QDialog):
         self._medicine_id = medicine_id
         self.setWindowTitle("Add stock batch")
         self.setModal(True)
+        self.setMinimumWidth(420)
         layout = QVBoxLayout(self)
         form = QFormLayout()
         self.lot_edit = QLineEdit()
@@ -163,6 +165,7 @@ class AdjustmentDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Adjust stock")
         self.setModal(True)
+        self.setMinimumWidth(420)
         layout = QVBoxLayout(self)
         form = QFormLayout()
         self.delta_spin = QSpinBox()

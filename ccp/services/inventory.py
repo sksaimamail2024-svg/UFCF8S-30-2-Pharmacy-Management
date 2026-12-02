@@ -177,6 +177,11 @@ class InventoryService:
         with self._unit_of_work_factory() as unit_of_work:
             repository = self._repository_factory(unit_of_work.connection)
             batch = repository.get_batch(batch_id)
+            medicine = repository.get_medicine(batch.medicine_id)
+            if not medicine.active:
+                raise ValidationError(
+                    "cannot adjust stock for an archived medicine"
+                )
             batch.adjust(delta)
             repository.save_batch(batch)
             repository.insert_stock_movement(

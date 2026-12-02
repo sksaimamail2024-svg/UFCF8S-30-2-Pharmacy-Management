@@ -50,11 +50,16 @@ class OrderEntryDialog(QDialog):
         self.line_table.setObjectName("orderLineInputTable")
         self.line_table.setHorizontalHeaderLabels(["Medicine", "Quantity", "Unit cost (GBP)", ""])
         self.line_table.verticalHeader().setVisible(False)
+        self.line_table.verticalHeader().setDefaultSectionSize(36)
         header = self.line_table.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         for column in range(1, 4):
             header.setSectionResizeMode(column, QHeaderView.ResizeMode.ResizeToContents)
         layout.addWidget(self.line_table)
+        self.total_label = QLabel("Total: £0.00")
+        self.total_label.setObjectName("orderDraftTotal")
+        self.total_label.setAlignment(Qt.AlignmentFlag.AlignRight)
+        layout.addWidget(self.total_label)
         self.error_label = QLabel("")
         self.error_label.setObjectName("orderDialogError")
         self.error_label.setStyleSheet("color: #a61b29;")
@@ -84,17 +89,31 @@ class OrderEntryDialog(QDialog):
         cost.setPrefix("£")
         remove = QPushButton("Remove")
         remove.setObjectName(f"removeOrderLineButton{row}")
+        remove.setMinimumWidth(78)
         remove.clicked.connect(lambda checked=False, button=remove: self._remove_line(button))
+        quantity.valueChanged.connect(self._update_total)
+        cost.valueChanged.connect(self._update_total)
         self.line_table.setCellWidget(row, 0, medicine)
         self.line_table.setCellWidget(row, 1, quantity)
         self.line_table.setCellWidget(row, 2, cost)
         self.line_table.setCellWidget(row, 3, remove)
+        self._update_total()
 
     def _remove_line(self, button: QPushButton) -> None:
         for row in range(self.line_table.rowCount()):
             if self.line_table.cellWidget(row, 3) is button:
                 self.line_table.removeRow(row)
+                self._update_total()
                 break
+
+    def _update_total(self) -> None:
+        total_pence = 0
+        for row in range(self.line_table.rowCount()):
+            quantity = self.line_table.cellWidget(row, 1)
+            cost = self.line_table.cellWidget(row, 2)
+            if isinstance(quantity, QSpinBox) and isinstance(cost, QDoubleSpinBox):
+                total_pence += quantity.value() * round(cost.value() * 100)
+        self.total_label.setText(f"Total: £{total_pence / 100:,.2f}")
 
     def order(self) -> SupplierOrder:
         supplier_id = self.supplier_combo.currentData()
@@ -138,6 +157,7 @@ class ReceiptDialog(QDialog):
         self.line_table.setObjectName("receiptLineTable")
         self.line_table.setHorizontalHeaderLabels(["Medicine", "Quantity", "Lot", "Expiry"])
         self.line_table.verticalHeader().setVisible(False)
+        self.line_table.verticalHeader().setDefaultSectionSize(36)
         header = self.line_table.horizontalHeader()
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         for column in range(1, 4):
@@ -149,6 +169,7 @@ class ReceiptDialog(QDialog):
             lot.setObjectName(f"receiptLotInput{row}")
             expiry = QDateEdit(QDate.currentDate().addMonths(6))
             expiry.setObjectName(f"receiptExpiryInput{row}")
+            expiry.setMinimumWidth(120)
             expiry.setCalendarPopup(True)
             expiry.setDisplayFormat("yyyy-MM-dd")
             self.line_table.setCellWidget(row, 2, lot)

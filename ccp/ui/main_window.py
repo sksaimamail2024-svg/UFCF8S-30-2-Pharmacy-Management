@@ -27,7 +27,9 @@ from ccp.ui.registry import ModuleRegistry
 
 _STYLESHEET = """
 QMainWindow { background: #f4f7f8; }
+QDialog, QMessageBox { background: #f4f7f8; color: #17384b; }
 QLabel { color: #17384b; }
+QCheckBox { color: #17384b; spacing: 7px; }
 #applicationHeader { background: #102f43; color: white; }
 #brandLabel { color: white; font-size: 16px; font-weight: 700; }
 #sessionLabel { color: #d9e7ee; }
